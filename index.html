@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1F2C">
+<title>من الصفر إلى أول تطبيق</title>
+<meta name="description" content="خطة تعلّم ٢٨ أسبوع: ٢٠٧ درس و٢٨ تمرين، من أول سطر كود لحد تطبيق شغال على موبايلك.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#F5F7F9;--card:#fff;--ink:#101C26;--muted:#66757F;--line:#E2E7EB;
+  --ok:#0F766E;
+  --p1:#2563EB;--p1s:#E9F0FE;--p1t:#1D4ED8;
+  --p2:#7C3AED;--p2s:#F1EAFE;--p2t:#6D28D9;
+  --p3:#0D9488;--p3s:#E3F6F2;--p3t:#0F766E;
+  --p4:#D97706;--p4s:#FDF1DF;--p4t:#B45309;
+  --r:16px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  text-rendering:optimizeLegibility;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- header ---------- */
+.hdr{background:linear-gradient(165deg,#0A1F2C 0%,#0E3140 55%,#12414A 100%);color:#fff;padding:28px 0 22px}
+.hdr .kicker{font-size:12.5px;letter-spacing:.14em;color:#7FD8CE;font-weight:700}
+.hdr h1{margin:6px 0 6px;font-size:clamp(23px,7vw,33px);line-height:1.25;font-weight:800}
+.hdr .sub{margin:0;color:#B9CBD3;font-size:14.5px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 12px;font-size:13px;color:#DCE8EC}
+.stats b{color:#fff;font-weight:700}
+.progwrap{margin-top:18px}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34D399,#5EEAD4);transition:width .35s ease}
+.progmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#B9CBD3;margin-top:8px}
+.progmeta b{color:#fff}
+.hbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{background:#fff;color:#0A1F2C;border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:14.5px;min-height:46px}
+.btn.ghost{background:rgba(255,255,255,.06);color:#DCE8EC;border:1px solid rgba(255,255,255,.22)}
+
+/* ---------- sticky toolbar ---------- */
+.tools{position:sticky;top:0;z-index:20;background:rgba(245,247,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0 8px}
+.search{position:relative}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 40px 11px 14px;font-size:15px;color:var(--ink);outline:none;min-height:46px}
+.search input:focus{border-color:#94A3B8;box-shadow:0 0 0 3px rgba(148,163,184,.18)}
+.search svg{position:absolute;inset-inline-end:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#94A3B8;fill:none;stroke-width:2}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:9px;padding-bottom:3px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;color:#48565F;white-space:nowrap}
+.chip[aria-pressed="true"]{background:#0A1F2C;border-color:#0A1F2C;color:#fff}
+
+/* ---------- phase ---------- */
+main{padding:20px 0 60px}
+.phase{margin:0 0 26px}
+.phase-hd{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.pnum{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.p1 .pnum{background:var(--p1s);color:var(--p1t)}
+.p2 .pnum{background:var(--p2s);color:var(--p2t)}
+.p3 .pnum{background:var(--p3s);color:var(--p3t)}
+.p4 .pnum{background:var(--p4s);color:var(--p4t)}
+.phase-hd h2{margin:0;font-size:18px;font-weight:800;line-height:1.4}
+.phase-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.phase-desc{font-size:14px;color:#44525C;margin:6px 0 0}
+.phase-prog{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* ---------- week ---------- */
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.week.open{border-color:#CBD5DC;box-shadow:0 6px 18px -14px rgba(16,28,38,.5)}
+.whead{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:13px 14px;text-align:start;min-height:64px}
+.wnum{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14.5px}
+.p1 .wnum{background:var(--p1s);color:var(--p1t)}
+.p2 .wnum{background:var(--p2s);color:var(--p2t)}
+.p3 .wnum{background:var(--p3s);color:var(--p3t)}
+.p4 .wnum{background:var(--p4s);color:var(--p4t)}
+.wt{flex:1;min-width:0}
+.wtitle{display:block;font-weight:700;font-size:15.5px;line-height:1.45}
+.wmeta{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.wpill{flex:none;font-size:12px;font-weight:700;color:#5B6873;background:#F1F4F7;border-radius:999px;padding:3px 9px}
+.wpill.done{background:#E6F5F1;color:#0F766E}
+.chev{flex:none;width:20px;height:20px;stroke:#8394A0;fill:none;stroke-width:2.2;transition:transform .2s}
+.week.open .chev{transform:rotate(180deg)}
+.wbody{display:none;padding:0 14px 14px;border-top:1px solid #F0F3F5}
+.week.open .wbody{display:block}
+.goal{font-size:14px;color:#3C4A55;margin:12px 0 4px}
+.glabel{font-size:12px;font-weight:700;color:#7A8892;letter-spacing:.04em;margin:14px 0 2px}
+.lessons{list-style:none;margin:0;padding:0}
+.lesson{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid #F2F5F7}
+.lesson:first-child{border-top:0}
+.chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #C6D0D8;background:#fff;margin-top:3px;position:relative;padding:0}
+.chk[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+.chk[aria-pressed="true"]::after{content:"";position:absolute;left:7px;top:7px;width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.ltitle{min-width:0}
+.ltitle a{display:inline;font-weight:600;font-size:15px;color:#16242E;text-decoration:none;line-height:1.5}
+.ltitle a:hover,.ltitle a:focus{text-decoration:underline}
+.ltitle a::after{content:"↗";font-size:10.5px;color:#9AA8B2;margin-inline-start:5px;vertical-align:super}
+.ltitle .kind{display:inline-block;font-size:11.5px;color:#6B7883;background:#F1F4F7;border-radius:999px;padding:1px 8px;margin-inline-start:6px;white-space:nowrap}
+.lesson.done .ltitle a{color:#7A8892}
+.ex{margin-top:16px;background:#F8FAFB;border:1px dashed #D7DFE5;border-radius:12px;padding:12px 13px}
+.ex-hd{display:flex;align-items:flex-start;gap:10px}
+.ex-hd .chk{margin-top:1px}
+.ex-hd b{display:block;font-size:14.5px;line-height:1.5}
+.ex-hd span{display:block;font-size:11.5px;color:#7A8892;margin-top:1px}
+.ex ol{margin:9px 0 0;padding-inline-start:20px;font-size:14px;color:#3C4A55}
+.ex ol li{margin-bottom:5px}
+.ex .check{font-size:13px;color:#0F766E;background:#E8F6F2;border-radius:9px;padding:8px 10px;margin-top:10px;line-height:1.6}
+
+/* ---------- faq / footer ---------- */
+.sec{margin:34px 0 0}
+.sec h2{font-size:17px;font-weight:800;margin:0 0 10px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;font-size:14.5px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:left;color:#8394A0;font-weight:700}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;font-size:14px;color:#44525C}
+.srclist{list-style:none;padding:0;margin:0}
+.srclist li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:14px}
+.srclist a{font-weight:600;color:#0E5D74;text-decoration:none;word-break:break-all}
+.srclist a:hover{text-decoration:underline}
+.srclist span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.foot{margin-top:30px;color:#8794A0;font-size:12.5px;text-align:center;line-height:1.9}
+.empty{background:#fff;border:1px dashed #D7DFE5;border-radius:12px;padding:26px 16px;text-align:center;color:var(--muted);font-size:14.5px}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}25%{box-shadow:0 0 0 4px rgba(13,148,136,.28)}}
+.hide{display:none!important}
+@media (min-width:700px){
+  .hdr{padding:38px 0 28px}
+  .week{margin-bottom:12px}
+  .whead{padding:15px 18px}
+  .wbody{padding:0 18px 18px}
+  .phase{margin-bottom:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <div class="kicker">خطة تعلّم من الصفر</div>
+    <h1>من الصفر إلى أول تطبيق</h1>
+    <p class="sub">٢٨ أسبوع · ٢٠٧ درس · ٢٨ تمرين · حوالي ١١٠ ساعة</p>
+    <ul class="stats">
+      <li><b>٢٨</b> أسبوع</li>
+      <li><b>٢٠٧</b> درس</li>
+      <li><b>٢٨</b> تمرين</li>
+      <li><b>١١٠</b> ساعة</li>
+    </ul>
+    <div class="progwrap">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="progmeta">
+        <span id="pc"><b>٠</b> من ٢٠٧ درس</span>
+        <span id="pe"><b>٠</b> من ٢٨ تمرين</span>
+        <span id="ppct">٠٪</span>
+      </div>
+    </div>
+    <div class="hbtns">
+      <button class="btn" id="next" type="button">كمّل من حيث وقفت</button>
+      <button class="btn ghost" id="reset" type="button">ابدأ من الأول</button>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <div class="search">
+      <input id="search" type="search" inputmode="search" placeholder="دوّر على درس…" aria-label="ابحث في الدروس">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+    </div>
+    <div class="chips" role="group" aria-label="فلترة الأسابيع">
+      <button class="chip" type="button" data-mode="all" aria-pressed="true">كل الخطة</button>
+      <button class="chip" type="button" data-mode="p1" aria-pressed="false">١ · الأساس</button>
+      <button class="chip" type="button" data-mode="p2" aria-pressed="false">٢ · كوتلن</button>
+      <button class="chip" type="button" data-mode="p3" aria-pressed="false">٣ · أندرويد</button>
+      <button class="chip" type="button" data-mode="p4" aria-pressed="false">٤ · تطبيقك</button>
+      <button class="chip" type="button" data-mode="todo" aria-pressed="false">اللي فاضل</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <section class="sec" style="margin-top:0">
+      <h2>قبل ما تبدأ</h2>
+      <details open>
+        <summary>الوقت اللي محتاجه</summary>
+        <p>الخطة مبنية على حوالي ٤ ساعات في الأسبوع في المتوسط. أول ١٦ أسبوع أهون: ٢ لـ٣ ساعات، يعني ساعة في يوم وساعة في يوم تاني، وساعتين في الويك إند. من الأسبوع ١٧ مع أندرويد الوقت بيزيد لـ٥ لـ٧ ساعات في الأسبوع، فخد بالك من ده وانت بترتّب وقتك. لو عندك ساعتين بس في الأسبوع، الخطة هتاخد منك حوالي ٥٦ أسبوع، وده عادي.</p>
+      </details>
+      <details>
+        <summary>هتحتاج إيه على جهازك</summary>
+        <p>أول ١٦ أسبوع: متصفح بس. من الأسبوع ١٧ (أندرويد) محتاج جهاز عليه ٨ جيجا رام على الأقل، و١٦ أريح، وحوالي ٢٠ جيجا مساحة فاضية، وتنزّل أندرويد ستوديو.</p>
+      </details>
+      <details>
+        <summary>إزاي تستخدم الصفحة</summary>
+        <p>افتح الأسبوع اللي انت فيه، ودوس على عنوان أي درس عشان يفتح في مصدره في تاب جديد. علّم الدرس من الدايرة اللي على شماله لما تخلصه، وعلّم التمرين كمان. تقدمك بيتحفظ في المتصفح لوحده، ولو قفلت الصفحة وفتحتها تاني هتلاقيه زي ما هو. زرار «كمّل من حيث وقفت» بينقلك على أول درس لسه مخلصتوش.</p>
+      </details>
+    </section>
+
+    <div id="weeks"></div>
+    <div id="empty" class="empty hide">مفيش نتايج للبحث ده. جرّب كلمة تانية، أو اختار «كل الخطة».</div>
+
+    <section class="sec">
+      <h2>أسئلة بتتكرر</h2>
+      <details><summary>الدروس بالإنجليزي، وأنا إنجليزيتي مش قوية.</summary><p>عنوان كل درس مكتوب بالعربي في الخطة، فانت عارف هو عن إيه قبل ما تفتحه. جوه الدرس استخدم ترجمة المتصفح لو محتاج، وخد بالك إن الكود نفسه بالإنجليزي ومش هيتغير، وده عادي: اللي محتاجه تفهم الفكرة، مش تحفظ الكلمات.</p></details>
+<details><summary>نسيت حاجة اتعلمتها قبل كده.</summary><p>ارجع للتمرين بتاع الأسبوع اللي نسيتها فيه. التمارين في الخطة مبنية إنها ترجّعلك اللي فات، والرجوع للتمرين أسرع من إعادة الفيديو.</p></details>
+<details><summary>درس مش فاهم منه حاجة.</summary><p>شوف الفيديو بسرعة ٠.٧٥، وبعدين اكتب الكود اللي في الدرس بإيدك من غير نسخ. لو لسه واقف، سيب الدرس وكمّل، وارجعله في التمرين: كتير من الدروس بتتفهم من التمرين مش من الشرح.</p></details>
+<details><summary>الأسبوع طويل عليّ ومش لاحق.</summary><p>مدّ الأسبوع لأسبوعين. الخطة أداة مش امتحان، والوصول متأخر أسبوعين أحسن من إنك تسيبها في الأسبوع ٩.</p></details>
+    </section>
+
+    <section class="sec">
+      <h2>المصادر</h2>
+      <ul class="srclist">
+        <li><a href="https://www.youtube.com/playlist?list=PLknwEmKsW8OvsdJ64v5YljHNtt100kN6w" target="_blank" rel="noopener">كورس CS50 بالعربي (يوتيوب)</a><span>الأسابيع ١–٨: أساس البرمجة بلغة سي</span></li>
+<li><a href="https://coddy.tech/journeys/kotlin/fundamentals" target="_blank" rel="noopener">Coddy: Kotlin Fundamentals</a><span>الأسابيع ٩–١٦: ٩٣ درس تفاعلي في المتصفح</span></li>
+<li><a href="https://developer.android.com/courses/android-basics-compose/course" target="_blank" rel="noopener">Android Basics with Compose</a><span>الأسابيع ١٧–٢٦: كورس جوجل الرسمي</span></li>
+      </ul>
+    </section>
+
+    <div class="foot">
+      الخطة مبنية على المصادر التلاتة دي بس.<br>
+      كل درس في مكانه الأصلي، والصفحة دي بس بترتّبهم وتتابع تقدمك.<br>
+      آخر تحديث: ١١ ديسمبر ٢٠٢٦
+    </div>
+  </div>
+</main>
+
+<script>
+var PLAN = {"phases":[{"n":1,"title":"الأساس: إزاي الحاسوب بيفكر","range":"الأسابيع ١–٨","src":"كورس CS50 بالعربي (يوتيوب)","hours":"٦.٩ ساعة فيديو + تدريب","desc":"قبل أي لغة برمجة: يعني إيه خوارزمية، إزاي الحاسوب بيخزّن البيانات، وإزاي تكتب أول برامجك بلغة سي. المرحلة دي هي اللي بتفرق بين واحد «بيحفظ كود» وواحد «بيفهم»."},{"n":2,"title":"كوتلن من أول سطر","range":"الأسابيع ٩–١٦","src":"Coddy: Kotlin Fundamentals (٩٣ درس تفاعلي)","hours":"حوالي ٢٠ ساعة","desc":"هنا بتتعلم اللغة اللي هتكتب بيها التطبيق. كل درس بتكتب فيه كود وبتشغّله في المتصفح، وفي آخر كل باب مشروع صغير. مفيش إعداد على جهازك في المرحلة دي."},{"n":3,"title":"بناء تطبيقات أندرويد","range":"الأسابيع ١٧–٢٦","src":"Android Basics with Compose (٦ وحدات، ٦١ معمل)","hours":"حوالي ٦٠ ساعة","desc":"الكورس الرسمي من جوجل. من أول تطبيق بيطبع نص، لحد تطبيق بيجيب بيانات من النت ويخزّنها. ده أطول جزء في الخطة وأهم جزء عملي."},{"n":4,"title":"تطبيقك الأول","range":"الأسابيع ٢٧–٢٨","src":"من إيدك، بمساعدة اللي اتعلمته","hours":"٨–١٢ ساعة","desc":"مشروع من اختيارك: فكرة، ٣ شاشات، بيانات، وتطبيق شغال على موبايلك."}],"weeks":[{"n":1,"phase":1,"title":"إزاي الحاسوب بيفكر","time":"٢–٣ ساعات","goal":"تفهم يعني إيه برمجة، وإزاي الحاسوب بيحوّل كل حاجة لأرقام، وإيه هي الخوارزمية.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["مقدمة الكورس: أفضل منهج برمجي في العالم","https://www.youtube.com/watch?v=pSc6RGEBLAQ","فيديو ٤ د"],["ما هي علوم الحاسوب","https://www.youtube.com/watch?v=baLMODtYFog","فيديو ١٤ د"],["النظام الثنائي (binary)","https://www.youtube.com/watch?v=o0jttG2c49M","فيديو ٧ د"],["ما هي الخوارزميات","https://www.youtube.com/watch?v=IYEkbGhabfk","فيديو ١١ د"]]}],"exercise":{"title":"خوارزمية على ورقة","lines":["اكتب خطوات عمل كوباية شاي، مرقّمة من ١ لـ١٠، كل خطوة جملة واحدة قصيرة ومن غير أي تفاصيل مخفية في دماغك.","ادّي الورقة لحد تاني من غير ما تشرح حاجة، وخليه ينفّذ الخطوات حرفياً. سجّل أول خطوة وقف عندها أو غلط فيها.","صلّح الخطوات الناقصة وكرّر لحد ما تنفّذ من غير أي سؤال.","بعدها اكتب الأرقام من ٠ لـ١٥ بالنظام الثنائي على ورقة، وبعدين ١٦ و٣٢ و٦٤."],"check":"لو حد تاني نفّذ خطواتك من غير ما يسألك، يبقى كتبت خوارزمية صح."}},{"n":2,"phase":1,"title":"سكراتش: أول برنامج من غير كود","time":"٢–٣ ساعات","goal":"تتعلم أفكار البرمجة (أحداث، تكرار، شروط) في بيئة بصرية، قبل ما تكتب سطر كود واحد.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["تعلم البرمجة من خلال لغة سكراتش","https://www.youtube.com/watch?v=92_tIdNeicw","فيديو ٣٦ د"],["عمل لعبة بالسكراتش","https://www.youtube.com/watch?v=zXq7Z59QAXU","فيديو ٢١ د"]]}],"exercise":{"title":"لعبة من صنعك في سكراتش","lines":["افتح سكراتش وابدأ مشروع جديد.","خلّي الشخصية تتحرك بالأسهم الأربعة، وترجع لنص الشاشة لو خرجت من الحدود.","زوّد شرط: لو الشخصية لمست العنصر التاني، تظهر رسالة «خسرت» واللعبة تقف.","زوّد عدّاد نقاط بيزيد كل ما الشخصية تلمس عنصر تالت."],"check":"لو اللعبة بتشتغل من غير ما تفتح الكود، تبقى خلصت."}},{"n":3,"phase":1,"title":"أول كود بلغة سي","time":"٢–٣ ساعات","goal":"تكتب أول برنامج بياخد بيانات من المستخدم ويطبع نتيجة، وتفهم المتغيرات وأنواعها.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["تعلم لغة سي","https://www.youtube.com/watch?v=m_WrxoVLseE","فيديو ١٥ د"],["get string: قراءة نص من المستخدم","https://www.youtube.com/watch?v=BYyrqIfENMc","فيديو ١٣ د"],["math: العمليات الحسابية","https://www.youtube.com/watch?v=mlKgnrd-lvI","فيديو ٥ د"],["command line: الطرفية","https://www.youtube.com/watch?v=8orW9DFyGX0","فيديو ٧ د"],["get int: قراءة رقم من المستخدم","https://www.youtube.com/watch?v=Om2zNTnhKOI","فيديو ٧ د"]]}],"exercise":{"title":"برنامج بيسأل ويحسب","lines":["اكتب برنامج بياخد الاسم والعمر من المستخدم، ويطبع جملة فيها الاتنين.","خلّيه يحسب عمرك بعد ١٠ سنين ويطبعها في سطر لوحده.","خلّيه ياخد مبلغ فلوس ويقسمه على ٣ أشخاص ويطبع نصيب كل واحد بالقرش.","استخدم أي مترجم سي أونلاين (ابحث في جوجل عن online c compiler) وشغّل البرنامج."],"check":"جرّب البرنامج ٣ مرات بمدخلات مختلفة، وكل مرة بيطلع ناتج صح."}},{"n":4,"phase":1,"title":"الشرط والتكرار والدوال","time":"٣ ساعات","goal":"تخلّي البرنامج ياخد قرار، ويكرر شغل، وتجمّع الكود المتكرر في دالة.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["if: الشرط","https://www.youtube.com/watch?v=g6oCoQVvLwo","فيديو ١٤ د"],["loops: الحلقات","https://www.youtube.com/watch?v=m8u-gmnqnsM","فيديو ١٧ د"],["functions: الدوال بالتفصيل","https://www.youtube.com/watch?v=fdauhXJOuDE","فيديو ٢٩ د"]]}],"exercise":{"title":"لعبة تخمين الرقم","lines":["البرنامج بيختار رقم ثابت من ١ لـ١٠٠.","بيقرأ تخمين من المستخدم في حلقة while، ولو التخمين أصغر يقول «أكبر»، ولو أكبر يقول «أصغر»، ولو صح يقول «كسبت» ويقف.","عدّاد بيطبع عدد المحاولات في الآخر.","حطّ التخمين كله في دالة لوحده، والـmain بينده عليها."],"check":"بتلعبها لحد ما تكسب، والبرنامج بيقولك كسبت في كام محاولة."}},{"n":5,"phase":1,"title":"مشروعين صغيرين: الخصم وهرم ماريو","time":"٣ ساعات","goal":"تجمع اللي اتعلمته في برنامجين كاملين، وتفهم يعني إيه ذاكرة وترجمة كود.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["discount: برنامج الخصم","https://www.youtube.com/watch?v=XEu5YU1PGaM","فيديو ٢٤ د"],["mario: رسم الهرم","https://www.youtube.com/watch?v=hWEumiWr-ys","فيديو ١٥ د"],["memory: الذاكرة","https://www.youtube.com/watch?v=z4_7t5JwfCo","فيديو ١٠ د"],["compiling: ترجمة الكود","https://www.youtube.com/watch?v=EJkKA7kAWlI","فيديو ٩ د"]]}],"exercise":{"title":"الخصم والهرم","lines":["برنامج بياخد سعر المنتج ونسبة الخصم، ويطبع السعر النهائي بمنزلتين عشريتين.","برنامج تاني بياخد رقم من ١ لـ٨ ويطبع هرم نجوم بنفس عدد الصفوف.","جرّب تدخل رقم غلط (صفر أو ٩) وشوف البرنامج بيعمل إيه، وصلّحه."],"check":"البرنامجين شغالين، والهرم بيطلع ٨ صفوف مظبوطة."}},{"n":6,"phase":1,"title":"المصفوفات والنصوص","time":"٣ ساعات","goal":"تخزّن مجموعة قيم في متغير واحد، وتتعامل مع النصوص حرف حرف، وتصلّح الأخطاء بنفسك.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["debug: تصحيح الأخطاء","https://www.youtube.com/watch?v=x5gW78b7HSc","فيديو ١٣ د"],["array: المصفوفات","https://www.youtube.com/watch?v=oUmb7cOowo8","فيديو ١٨ د"],["string: النصوص","https://www.youtube.com/watch?v=HI-G5HNHClw","فيديو ١٥ د"],["uppercase: تحويل الحروف","https://www.youtube.com/watch?v=WyP6SnQNv8s","فيديو ١٥ د"],["argument: وسائط البرنامج","https://www.youtube.com/watch?v=UtUuZXbusIA","فيديو ١٢ د"]]}],"exercise":{"title":"دفتر درجات مصغّر","lines":["مصفوفة فيها ٥ درجات، والبرنامج بيطبع المتوسط والأعلى والأقل درجة.","برنامج بياخد اسم ويطبع أول حرف منه، وعدد حروفه، والاسم كله بحروف كبيرة.","غيّر درجة واحدة في الكود وشوف الناتج اتغير لوحده."],"check":"غيّرت درجة واحدة والناتج اتغير من غير ما تلمس أي سطر تاني."}},{"n":7,"phase":1,"title":"البحث والترتيب","time":"٣ ساعات","goal":"تفهم أول خوارزميات حقيقية: إزاي تدور على حاجة، وإزاي ترتّب قائمة.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["الخوارزميات","https://www.youtube.com/watch?v=Io_oETBLdk0","فيديو ١٣ د"],["linear search: البحث الخطي","https://www.youtube.com/watch?v=OcJZWxs7l3Y","فيديو ١٥ د"],["phonebook: دفتر التليفونات","https://www.youtube.com/watch?v=ONnRDHJN0xg","فيديو ١٣ د"],["selection sort: الترتيب بالاختيار","https://www.youtube.com/watch?v=WmHH2yK1NYw","فيديو ٧ د"],["bubble sort: الترتيب بالفقاعات","https://www.youtube.com/watch?v=ZiHh_plLYcA","فيديو ٩ د"]]}],"exercise":{"title":"دفتر تليفونات","lines":["مصفوفتين: أسماء وأرقام تليفونات بنفس الترتيب.","دالة بحث بتاخد اسم وترجّع الرقم، أو ترجّع رسالة «مش موجود».","رتب الأسماء أبجدياً بـ bubble sort، وخلي الأرقام تتحرك معاها.","اطبع الدفتر مرتب."],"check":"بتدور على اسم مش موجود والبرنامج بيقول «مش موجود» بدل ما يقع."}},{"n":8,"phase":1,"title":"الاستدعاء الذاتي ومشروع نهاية المرحلة","time":"٤ ساعات","goal":"تفهم recursion، وتجمع كل حاجة اتعلمتها في برنامج واحد كامل.","groups":[{"label":"فيديوهات الأسبوع","lessons":[["recursion: الاستدعاء الذاتي","https://www.youtube.com/watch?v=Qi7iroBn2O4","فيديو ١٨ د"],["merge sort: الترتيب بالدمج","https://www.youtube.com/watch?v=hZP85Z1mgO4","فيديو ٦ د"]]}],"exercise":{"title":"مشروع: دفتر درجات كامل","lines":["برنامج بقائمة اختيارات: ١ أضف درجة، ٢ اعرض كل الدرجات، ٣ المتوسط، ٤ رتّب، ٥ ابحث عن درجة، ٠ خروج.","كل اختيار في دالة لوحده، والـmain بس بيقرأ الاختيار وينادي الدالة.","استخدم مصفوفة وعنصر بيعد كام درجة اتضافت.","البرنامج بيفضل شغال لحد ما تختار ٠، ولو دخّلت اختيار غلط بيقولك جرّب تاني."],"check":"سجّلت ٥ درجات، رتبتهم، جبت المتوسط، وخرجت بـ٠ من غير ما البرنامج يقع."}},{"n":9,"phase":2,"title":"أول سطور كوتلن","time":"٢–٣ ساعات","goal":"تكتب وتشغّل كود كوتلن في المتصفح، وتفهم المتغيرات وأنواعها وتسميتها.","groups":[{"label":"مقدمة","lessons":[["اللغة نفسها","https://coddy.tech/learn/kotlin/fundamentals/the_language","درس تفاعلي"],["أول برنامج Hello World","https://coddy.tech/learn/kotlin/fundamentals/hello_world","درس تفاعلي"],["التعليقات","https://coddy.tech/learn/kotlin/fundamentals/comments","درس تفاعلي"],["تمرين: رسالة البداية","https://coddy.tech/learn/kotlin/fundamentals/recap__launch_message","درس تفاعلي"]]},{"label":"المتغيرات","lessons":[["val مقابل var","https://coddy.tech/learn/kotlin/fundamentals/val_vs_var","درس تفاعلي"],["استنتاج النوع","https://coddy.tech/learn/kotlin/fundamentals/type_inference","درس تفاعلي"],["الأرقام","https://coddy.tech/learn/kotlin/fundamentals/numbers","درس تفاعلي"],["النصوص","https://coddy.tech/learn/kotlin/fundamentals/string","درس تفاعلي"],["صح وغلط (Boolean)","https://coddy.tech/learn/kotlin/fundamentals/boolean","درس تفاعلي"],["تسمية المتغيرات","https://coddy.tech/learn/kotlin/fundamentals/naming_conventions","درس تفاعلي"],["تمرين: تعريف المتغيرات","https://coddy.tech/learn/kotlin/fundamentals/recap__initialize_variables","درس تفاعلي"]]}],"exercise":{"title":"بطاقة تعريف","lines":["برنامج فيه ٣ متغيرات: الاسم، السن، البلد. اطبعهم في ٣ سطور.","اطبع جملة واحدة فيها الثلاثة باستخدام قوالب النصوص ($).","احسب عمرك بعد ٥ سنين في متغير جديد واطبعه.","غيّر نوع متغير واحد بالغلط (حط رقم في متغير نص) وشوف رسالة الخطأ، وبعدين رجّعه."],"check":"البرنامج بيطبع ٥ سطور، ومفيش خطأ أحمر في المحرر."}},{"n":10,"phase":2,"title":"القيم الفاضية (null) والعمليات الحسابية","time":"٢–٣ ساعات","goal":"تفهم إزاي كوتلن بيمنع الأخطاء اللي بتيجي من قيمة فاضية، وتتعامل مع الأرقام.","groups":[{"label":"null وأمان الأنواع","lessons":[["يعني إيه null آمن","https://coddy.tech/learn/kotlin/fundamentals/what_is_null_safety","درس تفاعلي"],["الأنواع اللي بتقبل null","https://coddy.tech/learn/kotlin/fundamentals/nullable_types","درس تفاعلي"],["الاستدعاء الآمن ?.","https://coddy.tech/learn/kotlin/fundamentals/safe_call_operator","درس تفاعلي"],["معامل إلفيس ?:","https://coddy.tech/learn/kotlin/fundamentals/elvis_operator","درس تفاعلي"],["تحدي: دوال أساسية","https://coddy.tech/learn/kotlin/fundamentals/function_challenge_basics","درس تفاعلي"],["التأكيد !!","https://coddy.tech/learn/kotlin/fundamentals/not_null_assertion","درس تفاعلي"],["تمرين: وصول آمن","https://coddy.tech/learn/kotlin/fundamentals/recap__safe_access","درس تفاعلي"]]},{"label":"العمليات ١","lessons":[["العمليات الحسابية","https://coddy.tech/learn/kotlin/fundamentals/arithmetic_operators","درس تفاعلي"],["باقي القسمة %","https://coddy.tech/learn/kotlin/fundamentals/modulo_operator","درس تفاعلي"],["الإسناد المختصر +=","https://coddy.tech/learn/kotlin/fundamentals/augmented_assignment","درس تفاعلي"],["المقارنة","https://coddy.tech/learn/kotlin/fundamentals/comparison_operators","درس تفاعلي"],["تمرين: حسابات بسيطة","https://coddy.tech/learn/kotlin/fundamentals/recap__simple_math","درس تفاعلي"]]}],"exercise":{"title":"آلة حاسبة ما بتقعش","lines":["برنامج بيقرأ رقمين من المستخدم ويطبع الجمع والطرح والضرب والقسمة.","لو المستخدم كتب حاجة مش رقم، البرنامج بيطبع «مدخل غلط» بدل ما يقع.","لو الرقم التاني صفر، البرنامج بيطبع رسالة بدل القسمة.","اطبع باقي القسمة بين الرقمين."],"check":"كتبت حروف مكان الأرقام والبرنامج كمّل شغل عادي."}},{"n":11,"phase":2,"title":"المنطق واتخاذ القرار","time":"٢–٣ ساعات","goal":"تخلّي البرنامج ياخد قرارات مركّبة بـ if و when.","groups":[{"label":"العمليات ٢","lessons":[["المعاملات المنطقية ١","https://coddy.tech/learn/kotlin/fundamentals/logical_operators_part_1","درس تفاعلي"],["المعاملات المنطقية ٢","https://coddy.tech/learn/kotlin/fundamentals/logical_operators_part_2","درس تفاعلي"],["المعاملات المنطقية ٣","https://coddy.tech/learn/kotlin/fundamentals/logical_operators_part_3","درس تفاعلي"],["الشرط المختصر بـ if","https://coddy.tech/learn/kotlin/fundamentals/ternary_with_if_expression","درس تفاعلي"],["تمرين: منطق بسيط","https://coddy.tech/learn/kotlin/fundamentals/recap__simple_logic","درس تفاعلي"]]},{"label":"اتخاذ القرار","lessons":[["جملة if","https://coddy.tech/learn/kotlin/fundamentals/if_statement","درس تفاعلي"],["if و else","https://coddy.tech/learn/kotlin/fundamentals/if__else","درس تفاعلي"],["if كتعبير بيرجّع قيمة","https://coddy.tech/learn/kotlin/fundamentals/if_as_an_expression","درس تفاعلي"],["when","https://coddy.tech/learn/kotlin/fundamentals/when_expression","درس تفاعلي"],["when مع مدىات","https://coddy.tech/learn/kotlin/fundamentals/when_with_ranges","درس تفاعلي"],["تمرين: آلة حاسبة","https://coddy.tech/learn/kotlin/fundamentals/recap__simple_calculator","درس تفاعلي"]]}],"exercise":{"title":"تقييم درجة الحرارة","lines":["برنامج بيقرأ درجة الحرارة ويطبع تقييم باستخدام when مع مدىات: أقل من ١٠ «برد»، من ١٠ لـ٢٥ «معتدل»، من ٢٦ لـ٣٥ «حر»، أكبر من ٣٥ «حر شديد».","زوّد شرط منطقي: لو الحرارة أعلى من ٣٠ والرطوبة أعلى من ٦٠ يطبع «الجو خانق».","استخدم if كتعبير بيرجّع قيمة بدل ما تكتب if/else طويل."],"check":"جرّبت ٤ قيم مختلفة وكل واحدة طلعت التقييم الصح."}},{"n":12,"phase":2,"title":"المدخلات والمخرجات + مشروع الفاتورة","time":"٣ ساعات","goal":"تقرأ من المستخدم وتنسّق الناتج، وتبني أول مشروع صغير كامل.","groups":[{"label":"المدخلات والمخرجات","lessons":[["الطباعة بـ println","https://coddy.tech/learn/kotlin/fundamentals/println_function","درس تفاعلي"],["قوالب النصوص $","https://coddy.tech/learn/kotlin/fundamentals/string_templates","درس تفاعلي"],["قراءة المدخلات readLine","https://coddy.tech/learn/kotlin/fundamentals/readline_input","درس تفاعلي"],["تحويل الأنواع","https://coddy.tech/learn/kotlin/fundamentals/type_conversion","درس تفاعلي"],["تمرين: سنين للمعاش","https://coddy.tech/learn/kotlin/fundamentals/recap__years_until_retirement","درس تفاعلي"],["تمرين: صح أم غلط","https://coddy.tech/learn/kotlin/fundamentals/recap__true_or_false","درس تفاعلي"]]},{"label":"مشروع: تقسيم الفاتورة","lessons":[["رسالة الترحيب","https://coddy.tech/learn/kotlin/fundamentals/welcome_message","درس تفاعلي"],["استقبال المدخلات","https://coddy.tech/learn/kotlin/fundamentals/getting_input","درس تفاعلي"],["البقشيش والإجمالي","https://coddy.tech/learn/kotlin/fundamentals/calculating_tip_and_total","درس تفاعلي"],["تقسيم الفاتورة","https://coddy.tech/learn/kotlin/fundamentals/splitting_the_bill","درس تفاعلي"],["تنسيق الناتج","https://coddy.tech/learn/kotlin/fundamentals/formatted_output","درس تفاعلي"]]}],"exercise":{"title":"الفاتورة بنفسك","lines":["اقفل درس مشروع الفاتورة، وابني نسخة من دماغك: يقرأ مبلغ الفاتورة، نسبة البقشيش، عدد الأشخاص.","يطبع نصيب كل شخص بمنزلتين عشريتين، ومبلغ البقشيش لوحده.","لو عدد الأشخاص صفر، يطبع رسالة بدل ما يقسم.","قارن ناتجك بناتج درس المشروع وصلّح الفرق."],"check":"دخّلت فاتورة ٣٠٠ ونسبة ١٢٪ لـ٣ أشخاص، والناتج طلع ١١٢.٠٠ لكل واحد."}},{"n":13,"phase":2,"title":"الحلقات","time":"٢–٣ ساعات","goal":"تكرر شغل بعدد معروف وبعدد مش معروف، وتتحكم في الحلقة من جواها.","groups":[{"label":"الحلقات","lessons":[["حلقة for","https://coddy.tech/learn/kotlin/fundamentals/for_loop","درس تفاعلي"],["حلقة while","https://coddy.tech/learn/kotlin/fundamentals/while_loop","درس تفاعلي"],["حلقة do-while","https://coddy.tech/learn/kotlin/fundamentals/dowhile_loop","درس تفاعلي"],["الخروج break","https://coddy.tech/learn/kotlin/fundamentals/break","درس تفاعلي"],["التخطي continue","https://coddy.tech/learn/kotlin/fundamentals/continue","درس تفاعلي"],["المدىات في الحلقات","https://coddy.tech/learn/kotlin/fundamentals/ranges_in_loops","درس تفاعلي"],["الحلقات المتداخلة","https://coddy.tech/learn/kotlin/fundamentals/nested_loop","درس تفاعلي"],["تمرين: المضروب","https://coddy.tech/learn/kotlin/fundamentals/recap__factorial","درس تفاعلي"],["تمرين: مدخلات متغيرة","https://coddy.tech/learn/kotlin/fundamentals/recap__dynamic_input","درس تفاعلي"]]}],"exercise":{"title":"جدول الضرب والمضروب","lines":["برنامج بيطبع جدول ضرب رقم من ١ لـ١٠ في ١٠ سطور.","برنامج بيحسب مضروب رقم (factorial) بحلقة while.","اطبع هرم نجوم بـ٥ صفوف باستخدام حلقتين متداخلتين.","زوّد شرط: لو الرقم اللي بيدخل أكبر من ١٠، الحلقة تقف بـbreak."],"check":"التلاتة شغالين، والهرم طالع مظبوط مش مايل."}},{"n":14,"phase":2,"title":"الدوال + مشروع FizzBuzz","time":"٣ ساعات","goal":"تقسّم البرنامج لدوال صغيرة، وتستخدم وسائط وقيم افتراضية، وتخلص مشروع كامل.","groups":[{"label":"الدوال","lessons":[["تعريف دالة","https://coddy.tech/learn/kotlin/fundamentals/declare_a_function","درس تفاعلي"],["المعاملات والوسائط","https://coddy.tech/learn/kotlin/fundamentals/parameters_and_arguments","درس تفاعلي"],["القيمة اللي بترجع","https://coddy.tech/learn/kotlin/fundamentals/return_values","درس تفاعلي"],["الوسائط بالاسم","https://coddy.tech/learn/kotlin/fundamentals/named_arguments","درس تفاعلي"],["القيم الافتراضية","https://coddy.tech/learn/kotlin/fundamentals/default_values","درس تفاعلي"],["دالة بسطر واحد","https://coddy.tech/learn/kotlin/fundamentals/single_expression_functions","درس تفاعلي"],["تمرين: دالة المجموع","https://coddy.tech/learn/kotlin/fundamentals/recap__sigma_function","درس تفاعلي"],["تمرين: دالة تحقق","https://coddy.tech/learn/kotlin/fundamentals/recap__validation_function","درس تفاعلي"]]},{"label":"مشروع: FizzBuzz","lessons":[["نظرة على المشروع","https://coddy.tech/learn/kotlin/fundamentals/game_overview","درس تفاعلي"],["دالة FizzBuzz","https://coddy.tech/learn/kotlin/fundamentals/the_fizzbuzz_function","درس تفاعلي"],["اللف على الأرقام","https://coddy.tech/learn/kotlin/fundamentals/looping_the_numbers","درس تفاعلي"],["اللمسة الأخيرة","https://coddy.tech/learn/kotlin/fundamentals/adding_the_twist","درس تفاعلي"]]}],"exercise":{"title":"مكتبة دوال صغيرة","lines":["اكتب ٤ دوال: واحدة بتجمع رقمين، واحدة بتحسب المتوسط، واحدة بترجّع أكبر رقم في قائمة، وواحدة بتتحقق إن الرقم بين ١ و١٠٠.","استخدم وسائط بالاسم في نداء واحد على الأقل، وقيمة افتراضية في دالة.","غيّر مشروع FizzBuzz: بدل ٣ و٥، استخدم ٤ و٧."],"check":"كل دالة بتشتغل لوحدها، والـmain بينده عليهم من غير تكرار كود."}},{"n":15,"phase":2,"title":"القوائم واللف على العناصر","time":"٢–٣ ساعات","goal":"تخزّن مجموعة قيم وتعدّلها، وتلف عليها وعلى حروف النصوص.","groups":[{"label":"القوائم","lessons":[["list مقابل mutableList","https://coddy.tech/learn/kotlin/fundamentals/list_vs_mutablelist","درس تفاعلي"],["الوصول للعناصر","https://coddy.tech/learn/kotlin/fundamentals/accessing_elements","درس تفاعلي"],["تعديل القوائم","https://coddy.tech/learn/kotlin/fundamentals/modifying_lists","درس تفاعلي"],["دوال القوائم","https://coddy.tech/learn/kotlin/fundamentals/list_methods","درس تفاعلي"],["Pair و Triple","https://coddy.tech/learn/kotlin/fundamentals/pair_and_triple","درس تفاعلي"],["تمرين: قائمة منتجات","https://coddy.tech/learn/kotlin/fundamentals/recap__product_list","درس تفاعلي"],["تمرين: قائمة معكوسة","https://coddy.tech/learn/kotlin/fundamentals/recap__reversed_list","درس تفاعلي"]]},{"label":"اللف على العناصر","lessons":[["اللف على العناصر","https://coddy.tech/learn/kotlin/fundamentals/iterating_over_elements","درس تفاعلي"],["withIndex","https://coddy.tech/learn/kotlin/fundamentals/withindex_method","درس تفاعلي"],["اللف على النصوص ١","https://coddy.tech/learn/kotlin/fundamentals/iterating_over_strings_p1","درس تفاعلي"],["اللف على النصوص ٢","https://coddy.tech/learn/kotlin/fundamentals/iterating_over_strings_p2","درس تفاعلي"],["تمرين: الحروف بأرقامها","https://coddy.tech/learn/kotlin/fundamentals/recap__indexed_letters","درس تفاعلي"]]}],"exercise":{"title":"قائمة مشتريات","lines":["قائمة قابلة للتعديل فيها ٥ أصناف. اطبعها بالترقيم باستخدام withIndex.","زوّد صنف جديد، احذف واحد، واطبع القائمة تاني.","ابحث عن صنف بـ contains واطبع «موجود» أو «مش موجود».","اطبع أسماء الأصناف كلها بحروف كبيرة وعدد حروف كل صنف."],"check":"القائمة بتتغير صح في كل خطوة، والترقيم بيبدأ من ١."}},{"n":16,"phase":2,"title":"القوائم المتقدمة + مشروع المصاريف","time":"٣–٤ ساعات","goal":"تقطّع القوائم وتفلترها، وتخلص أكبر مشروع في المرحلة دي، وتقفل باب كوتلن الأساسي.","groups":[{"label":"القوائم المتقدمة","lessons":[["تقطيع القائمة subList","https://coddy.tech/learn/kotlin/fundamentals/list_slicing_with_sublist","درس تفاعلي"],["take و drop","https://coddy.tech/learn/kotlin/fundamentals/list_slicing_with_take_drop","درس تفاعلي"],["عمليات على السلاسل","https://coddy.tech/learn/kotlin/fundamentals/sequence_operators","درس تفاعلي"],["البحث بـ contains","https://coddy.tech/learn/kotlin/fundamentals/the_contains_method","درس تفاعلي"],["تمرين: بحث في صفحة","https://coddy.tech/learn/kotlin/fundamentals/recap__search_a_page","درس تفاعلي"]]},{"label":"مشروع: متتبع المصاريف","lessons":[["نظرة على المشروع","https://coddy.tech/learn/kotlin/fundamentals/project_overview","درس تفاعلي"],["الخروج من البرنامج","https://coddy.tech/learn/kotlin/fundamentals/exit_the_program","درس تفاعلي"],["إضافة مصروف","https://coddy.tech/learn/kotlin/fundamentals/add_expense","درس تفاعلي"],["عرض كل المصاريف","https://coddy.tech/learn/kotlin/fundamentals/view_all_expenses","درس تفاعلي"],["الإجمالي والمتوسط","https://coddy.tech/learn/kotlin/fundamentals/total_and_average","درس تفاعلي"],["مسح الكل","https://coddy.tech/learn/kotlin/fundamentals/clear_all","درس تفاعلي"],["التعامل مع المدخلات الغلط","https://coddy.tech/learn/kotlin/fundamentals/handling_errors","درس تفاعلي"]]},{"label":"تحديات نهائية","lessons":[["تحدي: هرم النجوم","https://coddy.tech/learn/kotlin/fundamentals/flat_asterisk_pyramid","درس تفاعلي"],["تحدي: إيجاد النمط","https://coddy.tech/learn/kotlin/fundamentals/pattern_finder","درس تفاعلي"],["تحدي: إيه اللي تشتريه","https://coddy.tech/learn/kotlin/fundamentals/what_to_buy","درس تفاعلي"]]}],"exercise":{"title":"متتبع مصاريفك","lines":["اقفل دروس المشروع، وابنيه من دماغك: قائمة اختيارات (أضف مصروف، اعرض الكل، الإجمالي والمتوسط، امسح الكل، خروج).","لو المستخدم كتب مبلغ مش رقم، البرنامج يطبع رسالة ويكمّل من غير ما يقع.","اعرض المصاريف بالترقيم، والإجمالي بمنزلتين عشريتين.","حلّ التحديات التلاتة الأخيرة في باب التحديات النهائية."],"check":"سجّلت ٤ مصاريف، شفت المتوسط، مسحت الكل، وخرجت من غير خطأ واحد."}},{"n":17,"phase":3,"title":"أول تطبيق أندرويد","time":"٥–٦ ساعات","goal":"تكتب كوتلن في بيئة أندرويد، تنزّل أندرويد ستوديو، وتشغّل أول تطبيق على المحاكي.","groups":[{"label":"كوتلن من الأول","lessons":[["قبل ما تبدأ: هل الكورس مناسب لك","https://developer.android.com/codelabs/basic-android-kotlin-compose-before-you-begin","معمل"],["أول برنامج كوتلن","https://developer.android.com/codelabs/basic-android-kotlin-compose-first-program","معمل"],["المتغيرات في كوتلن","https://developer.android.com/codelabs/basic-android-kotlin-compose-variables","معمل"],["الدوال في كوتلن","https://developer.android.com/codelabs/basic-android-kotlin-compose-functions","معمل"],["تمارين كوتلن الأساسية","https://developer.android.com/codelabs/basic-android-kotlin-compose-intro-kotlin-practice-problems","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-1-pathway-1/android-basics-compose-unit-1-pathway-1","اختبار"]]},{"label":"تجهيز أندرويد ستوديو","lessons":[["تنزيل وتثبيت أندرويد ستوديو","https://developer.android.com/codelabs/basic-android-kotlin-compose-install-android-studio","معمل"],["أول تطبيق أندرويد","https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app","معمل"]]}],"exercise":{"title":"أول تطبيق باسمك","lines":["شغّل تطبيق Greeting من المعمل، وغيّر النص لاسمك.","غيّر لون الخلفية وحجم الخط.","شغّله على المحاكي، وبعدها شغّله على موبايلك الحقيقي لو معاك كابل USB.","صوّر الشاشة واحتفظ بالصورة."],"check":"التطبيق فتح على المحاكي والنص اللي انت كتبته هو اللي ظاهر."}},{"n":18,"phase":3,"title":"شكل التطبيق: نصوص وصور","time":"٥–٦ ساعات","goal":"تبني شاشة بتصميم من نصوص وصور، وتفهم Compose كوظائف بتوصف الشكل.","groups":[{"label":"تجهيز أندرويد ستوديو","lessons":[["تشغيل التطبيق على المحاكي","https://developer.android.com/codelabs/basic-android-kotlin-compose-emulator","معمل"],["توصيل موبايلك وتشغيل التطبيق عليه","https://developer.android.com/codelabs/basic-android-kotlin-compose-connect-device","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-1-pathway-2/android-basics-compose-unit-1-pathway-2","اختبار"]]},{"label":"أول شكل للتطبيق","lessons":[["نصوص على الشاشة بـ Compose","https://developer.android.com/codelabs/basic-android-kotlin-compose-text-composables","معمل"],["إضافة صور للتطبيق","https://developer.android.com/codelabs/basic-android-kotlin-compose-add-images","معمل"],["تمارين Compose","https://developer.android.com/codelabs/basic-android-kotlin-compose-composables-practice-problems","معمل"],["مشروع: كارت شخصي","https://developer.android.com/codelabs/basic-android-kotlin-compose-business-card","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-1-pathway-3/android-basics-compose-unit-1-pathway-3","اختبار"]]}],"exercise":{"title":"كارت شخصي بتصميمك","lines":["خد مشروع الكارت وغيّر الصورة والنصوص والألوان لبياناتك الحقيقية.","رتّب العناصر في عمود، وحط مسافة بينهم.","شغّله على موبايلك، وصوّر الشاشة."],"check":"الكارت شكله مرتب على شاشة الموبايل من غير ما حاجة تطلع برة الشاشة."}},{"n":19,"phase":3,"title":"كوتلن اللي التطبيق محتاجها","time":"٥–٦ ساعات","goal":"تكمّل أساسيات كوتلن: شروط، null، كلاسات، ودوال بتاخد دوال.","groups":[{"label":"أساسيات كوتلن اللي التطبيق محتاجها","lessons":[["الشروط في كوتلن","https://developer.android.com/codelabs/basic-android-kotlin-compose-conditionals","معمل"],["null في كوتلن","https://developer.android.com/codelabs/basic-android-kotlin-compose-nullability","معمل"],["الكلاسات والكائنات","https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects","معمل"],["أنواع الدوال و lambda","https://developer.android.com/codelabs/basic-android-kotlin-compose-function-types-and-lambda","معمل"],["تمارين كوتلن المتقدمة","https://developer.android.com/codelabs/basic-android-kotlin-compose-kotlin-fundamentals-practice-problems","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-2-pathway-1/android-basics-compose-unit-2-pathway-1","اختبار"]]},{"label":"زرار وشغل","lessons":[["تطبيق زهر الطاولة","https://developer.android.com/codelabs/basic-android-kotlin-compose-build-a-dice-roller-app","معمل"]]}],"exercise":{"title":"زهر الطاولة بنسختك","lines":["بعد معمل الزهر، اعمل نسخة بترمي زهرتين مع بعض وبتعرض المجموع.","اعمل كلاس صغير اسمه Dice فيه قيمة عشوائية من ١ لـ٦.","لو المجموع ٧ أو ١١، اطبع رسالة «كسبت» على الشاشة."],"check":"كل ما تدوس الزرار الأرقام بتتغير والمجموع بيطلع صح."}},{"n":20,"phase":3,"title":"الحالة والتفاعل","time":"٥–٧ ساعات","goal":"تفهم الحالة (state) في Compose، وتخلي الشاشة تتغير مع كل دوسة، وتكتب أول اختبار.","groups":[{"label":"زرار وشغل","lessons":[["استخدام الـDebugger","https://developer.android.com/codelabs/basic-android-kotlin-compose-intro-debugger","معمل"],["تمرين: زرار وشغل","https://developer.android.com/codelabs/basic-android-kotlin-compose-button-click-practice-problem","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-2-pathway-2/android-basics-compose-unit-2-pathway-2","اختبار"]]},{"label":"الحالة والتفاعل","lessons":[["الحالة (state) في Compose","https://developer.android.com/codelabs/basic-android-kotlin-compose-using-state","معمل"],["تطبيق حساب البقشيش","https://developer.android.com/codelabs/basic-android-kotlin-compose-calculate-tip","معمل"],["كتابة اختبارات تلقائية","https://developer.android.com/codelabs/basic-android-kotlin-compose-write-automated-tests","معمل"],["مشروع: Art Space","https://developer.android.com/codelabs/basic-android-kotlin-compose-art-space","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-2-pathway-3/android-basics-compose-unit-2-pathway-3","اختبار"]]}],"exercise":{"title":"آلة بقشيش","lines":["خد تطبيق البقشيش وغيّر نسب البقشيش لـ١٠٪ و١٥٪ و٢٠٪.","زوّد خيار «تقسيم على عدد أشخاص» بيظهر النصيب لكل واحد.","اكتب اختبار واحد بيتأكد إن الناتج صح لما المبلغ ١٠٠ والنسبة ١٠٪."],"check":"الاختبار عدّى من غير أخطاء، والشاشة بتتحدث مع كل تغيير."}},{"n":21,"phase":3,"title":"قوائم وبيانات","time":"٥–٦ ساعات","goal":"تعرض قائمة عناصر بتتزحلق، وتفهم الكلاسات والمجموعات اللي بتغذي القوائم.","groups":[{"label":"كوتلن أعمق: كلاسات ومجموعات","lessons":[["Generics و objects و extensions","https://developer.android.com/codelabs/basic-android-kotlin-compose-generics","معمل"],["القوائم والمجموعات","https://developer.android.com/codelabs/basic-android-kotlin-compose-collections","معمل"],["دوال بتاخد دوال","https://developer.android.com/codelabs/basic-android-kotlin-compose-higher-order-functions","معمل"],["تمرين: كلاسات ومجموعات","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-classes-and-collections","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-3-pathway-1/android-basics-compose-unit-3-pathway-1","اختبار"]]},{"label":"قوائم بتتزحلق","lessons":[["قائمة بتتزحلق","https://developer.android.com/codelabs/basic-android-kotlin-compose-training-add-scrollable-list","معمل"],["تغيير أيقونة التطبيق","https://developer.android.com/codelabs/basic-android-kotlin-compose-training-change-app-icon","معمل"]]}],"exercise":{"title":"قائمة ١٠ عناصر","lines":["اعمل تطبيق بيعرض ١٠ عناصر (كتب أو أفلام) كل عنصر بصورة واسم ووصف سطر واحد.","خلّي القائمة تتزحلق من غير ما تقطع.","غيّر أيقونة التطبيق باسمك."],"check":"عندك ١٠ عناصر وبتتزحلق كلها بسلاسة."}},{"n":22,"phase":3,"title":"تطبيق شكله حلو ومتاح للكل","time":"٥–٧ ساعات","goal":"تستخدم ألوان Material وحركة بسيطة، وتتأكد إن التطبيق مقروء لكل الناس.","groups":[{"label":"قوائم بتتزحلق","lessons":[["تمرين: شبكة صور","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-grid","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-3-pathway-2/android-basics-compose-unit-3-pathway-2","اختبار"]]},{"label":"تطبيق شكله حلو","lessons":[["ألوان Material","https://developer.android.com/codelabs/basic-android-kotlin-compose-material-theming","معمل"],["حركة بسيطة","https://developer.android.com/codelabs/basic-android-kotlin-compose-woof-animation","معمل"],["اختبار سهولة الوصول","https://developer.android.com/codelabs/basic-android-kotlin-compose-test-accessibility","معمل"],["تمرين: تطبيق الأبطال","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-superheroes","معمل"],["مشروع: 30 Days","https://developer.android.com/codelabs/basic-android-kotlin-compose-30-days","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-3-pathway-3/android-basics-compose-unit-3-pathway-3","اختبار"]]}],"exercise":{"title":"خلّي تطبيقك شكله حلو","lines":["طبّق ثيم Material على تطبيق القائمة اللي عملته الأسبوع اللي فات.","زوّد حركة بسيطة عند الضغط على عنصر.","جرّب تكبّر خط الموبايل لأكبر حجم وشوف لو النصوص لسه ظاهرة.","شغّل فحص سهولة الوصول وصلّح أي تحذير ظهر."],"check":"التطبيق شكله متناسق، والفحص مطلعش تحذيرات."}},{"n":23,"phase":3,"title":"معمارية التطبيق و ViewModel","time":"٥–٧ ساعات","goal":"تفصل منطق الشغل عن الشكل، وتخلّي البيانات تعيش بعد ما الشاشة تتقفل وتفتح.","groups":[{"label":"معمارية التطبيق و ViewModel","lessons":[["دورة حياة الشاشة","https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle","معمل"],["ViewModel والحالة","https://developer.android.com/codelabs/basic-android-kotlin-compose-viewmodel-and-state","معمل"],["اختبار ViewModel","https://developer.android.com/codelabs/basic-android-kotlin-compose-test-viewmodel","معمل"],["تمرين: ViewModel","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-viewmodel","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-4-pathway-1/android-basics-compose-unit-4-pathway-1","اختبار"]]},{"label":"التنقل بين الشاشات","lessons":[["التنقل بين الشاشات","https://developer.android.com/codelabs/basic-android-kotlin-compose-navigation","معمل"],["اختبار تطبيق Cupcake","https://developer.android.com/codelabs/basic-android-kotlin-compose-test-cupcake","معمل"]]}],"exercise":{"title":"عدّاد بيفضل فاكر","lines":["اعمل تطبيق عدّاد بسيط، وحط الرقم في ViewModel.","دوّر الموبايل (غيّر اتجاه الشاشة) وتأكد إن الرقم ما اتصفّرش.","اكتب اختبار للـViewModel بيتأكد إن الرقم بيزيد صح."],"check":"دوّرت الشاشة والرقم فضل زي ما هو."}},{"n":24,"phase":3,"title":"التنقل بين الشاشات والأحجام المختلفة","time":"٥–٦ ساعات","goal":"تتنقل بين شاشات، وتخلي التطبيق يشتغل على موبايل وتابلت.","groups":[{"label":"التنقل بين الشاشات","lessons":[["تمرين: تنقل","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-navigation","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-4-pathway-2/android-basics-compose-unit-4-pathway-2","اختبار"]]},{"label":"شاشات مختلفة الأحجام","lessons":[["تنقل بيتغيّر مع حجم الشاشة","https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-navigation-for-large-screens","معمل"],["تصميم بيتغيّر مع حجم الشاشة","https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-content-for-large-screens","معمل"],["تمرين: تطبيق رياضة","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-sports-app","معمل"],["مشروع: My City","https://developer.android.com/codelabs/basic-android-kotlin-compose-my-city","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-4-pathway-3/android-basics-compose-unit-4-pathway-3","اختبار"]]}],"exercise":{"title":"تطبيق بشاشتين","lines":["شاشة رئيسية فيها قائمة، وشاشة تفاصيل بتفتح لما تدوس على عنصر.","رجوع من التفاصيل للرئيسية بيشتغل صح.","جرّب على شاشة تابلت أو محاكي كبير، وخلي القائمة والتفاصيل يظهروا جنب بعض."],"check":"التنقل شغال في الاتجاهين، والشكل بيختلف على الشاشة الكبيرة."}},{"n":25,"phase":3,"title":"بيانات من النت","time":"٦–٧ ساعات","goal":"تجب بيانات من سيرفر وتعرضها، وتحمّل صور من النت، وتتعامل مع قطع الاتصال.","groups":[{"label":"بيانات من النت","lessons":[["Coroutines من البلاي جراوند","https://developer.android.com/codelabs/basic-android-kotlin-compose-coroutines-kotlin-playground","معمل"],["Coroutines في أندرويد ستوديو","https://developer.android.com/codelabs/basic-android-kotlin-compose-coroutines-android-studio","معمل"],["جلب بيانات من النت","https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-5-pathway-1/android-basics-compose-unit-5-pathway-1","اختبار"]]},{"label":"صور وطبقة بيانات","lessons":[["طبقة البيانات و Repository","https://developer.android.com/codelabs/basic-android-kotlin-compose-add-repository","معمل"],["تحميل وعرض صور من النت","https://developer.android.com/codelabs/basic-android-kotlin-compose-load-images","معمل"],["تمرين: تطبيق الضفادع","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-amphibians-app","معمل"],["مشروع: Bookshelf","https://developer.android.com/codelabs/basic-android-kotlin-compose-bookshelf","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-5-pathway-2/android-basics-compose-unit-5-pathway-2","اختبار"]]}],"exercise":{"title":"تطبيق بيقرأ من النت","lines":["اعمل تطبيق بيجيب قائمة عناصر من API عام ويحولها لعناصر في التطبيق.","اعرض صورة مع كل عنصر.","افصل النت وشوف التطبيق بيعمل إيه، وزوّد رسالة «مفيش اتصال» وزر إعادة المحاولة.","حط جلب البيانات في طبقة Repository زي ما المعمل عمل."],"check":"البرنامج بيعرض البيانات مع النت، وبيقول رسالة واضحة من غيره."}},{"n":26,"phase":3,"title":"تخزين البيانات","time":"٦–٧ ساعات","goal":"تخزّن بيانات دائمة في قاعدة بيانات (Room) وإعدادات صغيرة (DataStore).","groups":[{"label":"مقدمة SQL","lessons":[["SQL: قراءة وكتابة في قاعدة بيانات","https://developer.android.com/codelabs/basic-android-kotlin-compose-sql","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-1/android-basics-compose-unit-6-pathway-1","اختبار"]]},{"label":"Room للتخزين","lessons":[["تخزين البيانات بـ Room","https://developer.android.com/codelabs/basic-android-kotlin-compose-persisting-data-room","معمل"],["قراءة وتحديث البيانات في Room","https://developer.android.com/codelabs/basic-android-kotlin-compose-update-data-room","معمل"],["تمرين: مواعيد الأتوبيس","https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-bus-schedule-app","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-2/android-basics-compose-unit-6-pathway-2","اختبار"]]},{"label":"DataStore للإعدادات","lessons":[["حفظ الإعدادات بـ DataStore","https://developer.android.com/codelabs/basic-android-kotlin-compose-datastore","معمل"],["مشروع: بحث رحلات","https://developer.android.com/codelabs/basic-android-kotlin-compose-flight-search","معمل"],["اختبار الوحدة على اللي اتعلمته","https://developer.android.com/courses/quizzes/android-basics-compose-unit-6-pathway-3/android-basics-compose-unit-6-pathway-3","اختبار"]]}],"exercise":{"title":"تطبيق ملاحظات بيخزّن","lines":["اعمل تطبيق ملاحظات: تضيف ملاحظة، وتشوفها بعد ما تقفل التطبيق وتفتحه تاني.","خزّن الملاحظات في Room، وامسح ملاحظة بزر.","خزّن إعداد واحد (مثلاً الوضع الليلي) في DataStore."],"check":"قفلت التطبيق وفتحته، والملاحظات لسه موجودة."}},{"n":27,"phase":4,"title":"تطبيقك الأول: اختار وارسم","time":"٤–٦ ساعات","goal":"تختار فكرة تطبيق صغيرة تنفع تخلصها في أسبوعين، وتحولها لشاشات وبيانات.","groups":[{"label":"مراجع تفتحها وانت بتخطط","lessons":[["مشروع 30 Days: فكرة وشاشات","https://developer.android.com/codelabs/basic-android-kotlin-compose-30-days","مرجع"],["مشروع My City: تنقل بين شاشات","https://developer.android.com/codelabs/basic-android-kotlin-compose-my-city","مرجع"],["مشروع Bookshelf: بيانات من النت","https://developer.android.com/codelabs/basic-android-kotlin-compose-bookshelf","مرجع"]]}],"exercise":{"title":"خطة تطبيقك","lines":["اختار فكرة صغيرة: تتبع مصاريف، قائمة كتب، عدّاد عادات، أو أي حاجة انت محتاجها فعلاً.","ارسم على ورقة ٣ شاشات: رئيسية، إضافة، تفاصيل. اكتب تحت كل شاشة إيه اللي فيها.","اكتب قائمة البيانات: إيه الحقول اللي هتتخزن؟","ابدأ الشاشة الرئيسية بس، وشوفها شغالة على المحاكي."],"check":"الورقة فيها ٣ شاشات وقائمة بيانات، والشاشة الأولى شغالة."}},{"n":28,"phase":4,"title":"تطبيقك الأول: كمّله ونزّله على موبايلك","time":"٤–٦ ساعات","goal":"تخلص التطبيق، تجربه زي مستخدم حقيقي، وتحطه على موبايلك.","groups":[{"label":"مراجع سريعة","lessons":[["التنقل بين الشاشات","https://developer.android.com/codelabs/basic-android-kotlin-compose-navigation","مرجع"],["تخزين البيانات بـ Room","https://developer.android.com/codelabs/basic-android-kotlin-compose-persisting-data-room","مرجع"],["حفظ الإعدادات بـ DataStore","https://developer.android.com/codelabs/basic-android-kotlin-compose-datastore","مرجع"]]}],"exercise":{"title":"التطبيق شغال في إيدك","lines":["كمّل الشاشات التلاتة، والتخزين شغال.","جرّب ١٠ حالات: إضافة، تعديل، حذف، إدخال غلط، إغلاق وفتح، تدوير الشاشة، من غير نت.","ثبّت التطبيق على موبايلك من أندرويد ستوديو.","اكتب ٥ سطور: التطبيق بيعمل إيه، وإيه أول حاجة هتضيفها بعد كده."],"check":"التطبيق مثبّت على موبايلك وبيشتغل من غير ما يقع في أي حالة من العشرة."}}]};
+(function () {
+  var D = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return D[+d]; }); }
+  function norm(s) {
+    return (s || "")
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  var KEY = "plan28.progress.v1";
+  var done = new Set();
+  var storeOK = true;
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) JSON.parse(raw).forEach(function (k) { done.add(k); });
+  } catch (e) { storeOK = false; }
+  function save() {
+    if (!storeOK) return;
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); }
+    catch (e) { storeOK = false; }
+  }
+
+  var TOTAL_L = 0, TOTAL_E = PLAN.weeks.length;
+  PLAN.weeks.forEach(function (w) {
+    w.groups.forEach(function (g) { TOTAL_L += g.lessons.length; });
+  });
+
+  var weeksEl = document.getElementById("weeks");
+  var frag = document.createDocumentFragment();
+  var byPhase = {};
+  PLAN.weeks.forEach(function (w) { (byPhase[w.phase] = byPhase[w.phase] || []).push(w); });
+
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  PLAN.phases.forEach(function (ph) {
+    var list = byPhase[ph.n] || [];
+    if (!list.length) return;
+    var sec = document.createElement("section");
+    sec.className = "phase p" + ph.n;
+    sec.setAttribute("data-phase", ph.n);
+    sec.id = "phase-" + ph.n;
+
+    var hd = document.createElement("div");
+    hd.className = "phase-hd";
+    hd.innerHTML =
+      '<div class="pnum">' + ar(ph.n) + "</div>" +
+      '<div><h2>' + ph.title + "</h2>" +
+      '<div class="phase-meta">' + ph.range + " · " + ph.src + " · " + ph.hours + "</div>" +
+      '<p class="phase-desc">' + ph.desc + "</p>" +
+      '<div class="phase-prog" data-phaseprog="' + ph.n + '"></div></div>';
+    sec.appendChild(hd);
+
+    list.forEach(function (w) {
+      var nLessons = 0;
+      w.groups.forEach(function (g) { nLessons += g.lessons.length; });
+      var art = document.createElement("article");
+      art.className = "week";
+      art.id = "w" + w.n;
+      art.setAttribute("data-week", w.n);
+
+      var head = document.createElement("button");
+      head.className = "whead";
+      head.type = "button";
+      head.setAttribute("aria-expanded", "false");
+      head.setAttribute("aria-controls", "wb" + w.n);
+      head.innerHTML =
+        '<span class="wnum">' + ar(w.n) + "</span>" +
+        '<span class="wt"><span class="wtitle">' + w.title + "</span>" +
+        '<span class="wmeta">' + w.time + " · " + ar(nLessons) + " درس · تمرين</span></span>" +
+        '<span class="wpill" dir="ltr" data-pill="' + w.n + '"></span>' + CHEV;
+
+      var body = document.createElement("div");
+      body.className = "wbody";
+      body.id = "wb" + w.n;
+
+      var html = '<p class="goal">' + w.goal + "</p>";
+      w.groups.forEach(function (g, gi) {
+        html += '<div class="glabel">' + g.label + "</div><ul class=\"lessons\">";
+        g.lessons.forEach(function (l, li) {
+          var k = "w" + w.n + "." + gi + "." + li;
+          html += '<li class="lesson" data-key="' + k + '" data-text="' + norm(l[0] + " " + l[2]).replace(/"/g, "&quot;") + '">' +
+            '<button class="chk" type="button" aria-pressed="false" aria-label="علّم الدرس كمان خلصته"></button>' +
+            '<span class="ltitle"><a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + "</a>" +
+            '<span class="kind">' + l[2] + "</span></span></li>";
+        });
+        html += "</ul>";
+      });
+
+      var ek = "w" + w.n + ".ex";
+      html += '<div class="ex" data-key="' + ek + '">' +
+        '<div class="ex-hd"><button class="chk" type="button" aria-pressed="false" aria-label="علّم التمرين كمان خلصته"></button>' +
+        "<div><b>تمرين الأسبوع: " + w.exercise.title + "</b><span>ده اللي بيخلي الدرس يثبت</span></div></div>" +
+        "<ol>" + w.exercise.lines.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>" +
+        '<div class="check"><b>علامة إنك خلصت:</b> ' + w.exercise.check + "</div></div>";
+
+      body.innerHTML = html;
+      art.appendChild(head);
+      art.appendChild(body);
+      sec.appendChild(art);
+    });
+
+    frag.appendChild(sec);
+  });
+  weeksEl.appendChild(frag);
+
+  // ---- progress ----
+  function weekDone(w) {
+    var all = true;
+    w.groups.forEach(function (g, gi) {
+      g.lessons.forEach(function (l, li) { if (!done.has("w" + w.n + "." + gi + "." + li)) all = false; });
+    });
+    return all && done.has("w" + w.n + ".ex");
+  }
+  function paint() {
+    var l = 0, ex = 0;
+    document.querySelectorAll(".lesson").forEach(function (el) {
+      var on = done.has(el.getAttribute("data-key"));
+      el.classList.toggle("done", on);
+      el.querySelector(".chk").setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) l++;
+    });
+    document.querySelectorAll(".ex").forEach(function (el) {
+      var on = done.has(el.getAttribute("data-key"));
+      el.querySelector(".chk").setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) ex++;
+    });
+
+    var pct = TOTAL_L ? (l ? Math.max(1, Math.round((l / TOTAL_L) * 100)) : 0) : 0;
+    var barEl = document.getElementById("bar");
+    barEl.style.width = pct + "%";
+    barEl.style.opacity = pct ? "1" : "0";
+    document.getElementById("pc").innerHTML = "<b>" + ar(l) + "</b> من " + ar(TOTAL_L) + " درس";
+    document.getElementById("pe").innerHTML = "<b>" + ar(ex) + "</b> من " + ar(TOTAL_E) + " تمرين";
+    document.getElementById("ppct").textContent = ar(pct) + "٪";
+
+    PLAN.weeks.forEach(function (w) {
+      var pill = document.querySelector('[data-pill="' + w.n + '"]');
+      var n = 0, d = 0;
+      w.groups.forEach(function (g, gi) {
+        g.lessons.forEach(function (l, li) { n++; if (done.has("w" + w.n + "." + gi + "." + li)) d++; });
+      });
+      var ok = weekDone(w);
+      pill.textContent = ok ? "خلصت ✓" : ar(d) + "/" + ar(n);
+      pill.classList.toggle("done", ok);
+    });
+
+    PLAN.phases.forEach(function (ph) {
+      var el = document.querySelector('[data-phaseprog="' + ph.n + '"]');
+      if (!el) return;
+      var list = PLAN.weeks.filter(function (w) { return w.phase === ph.n; });
+      var c = list.filter(weekDone).length;
+      el.textContent = "الأسابيع اللي خلصت: " + ar(c) + " من " + ar(list.length);
+    });
+  }
+
+  // ---- open / close ----
+  function setOpen(week, open) {
+    var head = week.querySelector(".whead");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    week.classList.toggle("open", open);
+  }
+  weeksEl.addEventListener("click", function (e) {
+    var head = e.target.closest(".whead");
+    if (head) {
+      var week = head.closest(".week");
+      setOpen(week, !week.classList.contains("open"));
+      return;
+    }
+    var chk = e.target.closest(".chk");
+    if (chk) {
+      var holder = chk.closest("[data-key]");
+      var k = holder.getAttribute("data-key");
+      if (done.has(k)) done.delete(k); else done.add(k);
+      save(); paint(); apply();
+    }
+  });
+
+  // ---- filters ----
+  var mode = "all";
+  var q = "";
+  function apply() {
+    var nq = norm(q);
+    var shown = 0;
+    PLAN.weeks.forEach(function (w) {
+      var art = document.getElementById("w" + w.n);
+      var wMatch = nq && norm(w.title).indexOf(nq) > -1;
+      var anyLesson = false;
+      art.querySelectorAll(".lesson").forEach(function (el) {
+        var ok = true;
+        if (nq) ok = wMatch || el.getAttribute("data-text").indexOf(nq) > -1;
+        el.classList.toggle("hide", !ok);
+        if (ok) anyLesson = true;
+      });
+      art.querySelectorAll(".glabel").forEach(function (gl) {
+        var ul = gl.nextElementSibling;
+        var vis = ul.querySelectorAll(".lesson:not(.hide)").length > 0;
+        gl.classList.toggle("hide", !vis);
+      });
+      if (nq && wMatch) {
+        art.querySelectorAll(".lesson").forEach(function (el) { el.classList.remove("hide"); });
+        art.querySelectorAll(".glabel").forEach(function (gl) { gl.classList.remove("hide"); });
+      }
+      var show = true;
+      if (mode !== "all") {
+        if (mode === "todo") show = !weekDone(w);
+        else show = String(w.phase) === mode.slice(1);
+      }
+      if (nq && !anyLesson && !wMatch) show = false;
+      art.classList.toggle("hide", !show);
+      if (show) shown++;
+      if (nq && show) setOpen(art, true);
+    });
+    document.querySelectorAll(".phase").forEach(function (sec) {
+      var vis = sec.querySelectorAll(".week:not(.hide)").length;
+      sec.classList.toggle("hide", vis === 0);
+    });
+    document.getElementById("empty").classList.toggle("hide", shown !== 0);
+  }
+
+  document.getElementById("search").addEventListener("input", function (e) {
+    q = e.target.value; apply();
+  });
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      document.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      c.setAttribute("aria-pressed", "true");
+      mode = c.getAttribute("data-mode"); apply();
+      if (mode !== "all" && mode !== "todo") {
+        var t = document.getElementById("phase-" + mode.slice(1));
+        if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 110, behavior: "smooth" });
+      }
+    });
+  });
+
+  // ---- continue ----
+  document.getElementById("next").addEventListener("click", function () {
+    var target = null, key = null;
+    PLAN.weeks.forEach(function (w) {
+      if (target) return;
+      w.groups.forEach(function (g, gi) {
+        g.lessons.forEach(function (l, li) {
+          var k = "w" + w.n + "." + gi + "." + li;
+          if (!target && !done.has(k)) { target = w; key = k; }
+        });
+      });
+    });
+    if (!target) {
+      document.getElementById("next").textContent = "خلصت الخطة كلها 🎉";
+      return;
+    }
+    mode = "all"; q = ""; document.getElementById("search").value = "";
+    document.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-mode") === "all" ? "true" : "false"); });
+    apply();
+    var art = document.getElementById("w" + target.n);
+    setOpen(art, true);
+    var el = art.querySelector('[data-key="' + key + '"]');
+    setTimeout(function () {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+      setTimeout(function () { el.classList.remove("flash"); }, 1700);
+    }, 60);
+  });
+
+  // ---- reset ----
+  var armed = false;
+  document.getElementById("reset").addEventListener("click", function (e) {
+    var b = e.currentTarget;
+    if (!armed) {
+      armed = true; b.textContent = "متأكد؟ دوس تاني";
+      setTimeout(function () { armed = false; b.textContent = "ابدأ من الأول"; }, 4000);
+      return;
+    }
+    done.clear(); save(); paint(); apply();
+    armed = false; b.textContent = "ابدأ من الأول";
+  });
+
+  paint(); apply();
+
+  if (/^#w\d+$/.test(location.hash)) {
+    var deep = document.getElementById(location.hash.slice(1));
+    if (deep) {
+      setOpen(deep, true);
+      setTimeout(function () {
+        window.scrollTo({ top: deep.getBoundingClientRect().top + window.pageYOffset - 104, behavior: "auto" });
+      }, 40);
+    }
+  }
+})();
+
+</script>
+</body>
+</html>
